@@ -2,7 +2,7 @@ import {useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type
 import {createPortal} from 'react-dom';
 import gsap from 'gsap';
 import {
-  store, ZONES, mzn, cartTotal, upsell, pointsFor, spin, isNight, parseTable,
+  store, ZONES, mzn, cartTotal, upsell, pointsFor, spin, parseTable,
   CartLine, MenuItem, Payment, CallReason, Zone, Category, Order,
 } from '@lm/shared';
 
@@ -148,7 +148,7 @@ function FoodCard({item, onAdd, index = 0}: {item: MenuItem; onAdd: () => void; 
 }
 
 export default function App() {
-  const [mode, setMode] = useState<'mar' | 'lua'>(isNight() ? 'lua' : 'mar');
+  const [mode, setMode] = useState<'mar' | 'lua'>('mar');
   const [admin, setAdmin] = useState(location.hash === '#/gerencia');
   const [menu, setMenu] = useState(false);
   useEffect(() => {
