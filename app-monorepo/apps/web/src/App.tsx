@@ -18,30 +18,30 @@ const BLURB: Record<Category, string> = {
   Combos: 'A combinação da casa.',
 };
 const PHOTOS: Record<string, string> = {
-  m1: '/casa/matchas.jpg',
-  m2: '/casa/matchas.jpg',
-  m3: '/casa/matchas.jpg',
-  m4: '/casa/bancada.jpg',
-  c1: '/casa/cartaz.jpg',
-  c2: '/casa/cartaz.jpg',
-  p1: '/casa/cartaz.jpg',
-  p2: '/casa/cartaz.jpg',
-  p3: '/casa/cartaz.jpg',
-  s1: '/casa/terraco.jpg',
-  s2: '/casa/terraco.jpg',
-  r1: '/casa/cartaz.jpg',
-  b1: '/casa/ementa.jpg',
+  m1: '/casa/matchas.webp',
+  m2: '/casa/matchas.webp',
+  m3: '/casa/matchas.webp',
+  m4: '/casa/bancada.webp',
+  c1: '/casa/cartaz.webp',
+  c2: '/casa/cartaz.webp',
+  p1: '/casa/cartaz.webp',
+  p2: '/casa/cartaz.webp',
+  p3: '/casa/cartaz.webp',
+  s1: '/casa/terraco.webp',
+  s2: '/casa/terraco.webp',
+  r1: '/casa/cartaz.webp',
+  b1: '/casa/ementa.webp',
 };
 const ZONE_PHOTO: Record<Zone, string> = {
-  Salao: '/casa/salao.jpg',
-  Lounge: '/casa/lounge.jpg',
-  VIP: '/casa/vip.jpg',
-  Terraco: '/casa/terraco.jpg',
-  Kids: '/casa/kids.jpg',
+  Salao: '/casa/salao.webp',
+  Lounge: '/casa/lounge.webp',
+  VIP: '/casa/vip.webp',
+  Terraco: '/casa/terraco.webp',
+  Kids: '/casa/kids.webp',
 };
 
 function photo(item: MenuItem) {
-  return PHOTOS[item.id] ?? '/casa/cartaz.jpg';
+  return PHOTOS[item.id] ?? '/casa/cartaz.webp';
 }
 
 function Arrow() {
@@ -55,19 +55,31 @@ function Arrow() {
 function LocalShow() {
   const slides = ZONES.map(z => ({src: ZONE_PHOTO[z.id], name: z.name}));
   const [i, setI] = useState(0);
+  const [warm, setWarm] = useState(false);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setWarm(true);
+      return;
+    }
     const t = window.setInterval(() => setI(n => (n + 1) % slides.length), 4000);
-    return () => window.clearInterval(t);
+    const warmUp = window.setTimeout(() => setWarm(true), 1600);
+    return () => {
+      window.clearInterval(t);
+      window.clearTimeout(warmUp);
+    };
   }, [slides.length]);
   return (
     <div className="hero-poster local-show" aria-roledescription="carrossel" aria-label="Fotos do local">
-      {slides.map((s, n) => (
-        <figure key={s.src} className={'show-slide' + (n === i ? ' on' : '')} style={{backgroundImage: 'url(' + s.src + ')'}} aria-hidden={n !== i}>
-          <img src={s.src} alt={n === i ? s.name : ''}/>
-          <figcaption>{s.name}</figcaption>
-        </figure>
-      ))}
+      {slides.map((s, n) => {
+        const on = n === i;
+        const loaded = warm || on || n === (i + 1) % slides.length;
+        return (
+          <figure key={s.src} className={'show-slide' + (on ? ' on' : '')} style={loaded ? {backgroundImage: 'url(' + s.src + ')'} : undefined} aria-hidden={!on}>
+            {loaded && <img src={s.src} alt={on ? s.name : ''} width={768} height={1024} decoding="async" fetchPriority={n === 0 ? 'high' : 'low'}/>}
+            <figcaption>{s.name}</figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }
@@ -107,10 +119,19 @@ function useScrollReveal() {
 
 function FoodCard({item, onAdd, index = 0}: {item: MenuItem; onAdd: () => void; index?: number}) {
   const pic = photo(item);
+  const add = () => { if (item.available) onAdd(); };
   return (
-    <article className={'food-card rise' + (item.available ? '' : ' sold')} style={delay(index)}>
+    <article
+      className={'food-card rise' + (item.available ? ' is-add' : ' sold')}
+      style={delay(index)}
+      onClick={add}
+      onKeyDown={e => { if (item.available && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); add(); } }}
+      role={item.available ? 'button' : undefined}
+      tabIndex={item.available ? 0 : undefined}
+      aria-label={item.available ? 'Adicionar ' + item.name : item.name + ', esgotado'}
+    >
       <div className="food-photo">
-        <img className="zoom-photo" src={pic} alt={item.name}/>
+        <img className="zoom-photo" src={pic} alt="" width={768} height={1024} loading="lazy" decoding="async"/>
       </div>
       {item.tags[0] && <span className="pill">{item.tags[0]}</span>}
       <h3>{item.name}</h3>
@@ -118,7 +139,7 @@ function FoodCard({item, onAdd, index = 0}: {item: MenuItem; onAdd: () => void; 
       <div className="food-buy">
         <b>{mzn(item.price)}</b>
         {item.available
-          ? <button className="arrow" aria-label={'Adicionar ' + item.name} onClick={onAdd}><Arrow/></button>
+          ? <span className="arrow" aria-hidden="true"><Arrow/></span>
           : <span className="sold-label">Esgotado</span>}
       </div>
     </article>
@@ -330,15 +351,15 @@ function Customer() {
 
         <div className="gallery">
           <figure className="rise clip-host" style={delay(0)}>
-            <div className="clip"><img src="/casa/matchas.jpg" alt="Os três matchas da casa: blueberry, morango e manga"/></div>
+            <div className="clip"><img src="/casa/matchas.webp" alt="Os três matchas da casa: blueberry, morango e manga" width={768} height={1024} loading="lazy" decoding="async"/></div>
             <figcaption>Blueberry, morango e manga, na mesa.</figcaption>
           </figure>
           <figure className="rise clip-host" style={delay(1)}>
-            <div className="clip"><img src="/casa/bancada.jpg" alt="Matcha a ser preparado na bancada, com o letreiro Lua e Mar"/></div>
+            <div className="clip"><img src="/casa/bancada.webp" alt="Matcha a ser preparado na bancada, com o letreiro Lua e Mar" width={768} height={1024} loading="lazy" decoding="async"/></div>
             <figcaption>Preparado na hora, na bancada.</figcaption>
           </figure>
           <figure className="rise clip-host" style={delay(2)}>
-            <div className="clip"><img src="/casa/ementa.jpg" alt="Cartaz de novidades matcha na mesa: morango, manga, blueberry e passion fruit"/></div>
+            <div className="clip"><img src="/casa/ementa.webp" alt="Cartaz de novidades matcha na mesa: morango, manga, blueberry e passion fruit" width={768} height={1024} loading="lazy" decoding="async"/></div>
             <figcaption>Novidades matcha, à vista na mesa.</figcaption>
           </figure>
         </div>
@@ -402,7 +423,7 @@ function Customer() {
           <div className="zones">
             {ZONES.map((z, i) => (
               <button key={z.id} className={'zone rise' + (zone === z.id ? ' on' : '')} style={delay(i)} onClick={() => setZone(z.id)}>
-                <img className="zoom-photo" src={ZONE_PHOTO[z.id]} alt={z.name}/>
+                <img className="zoom-photo" src={ZONE_PHOTO[z.id]} alt={z.name} width={768} height={1024} loading="lazy" decoding="async"/>
                 <span className="zone-copy">
                   <b>{z.name}</b>
                   <span>{z.mood}</span>

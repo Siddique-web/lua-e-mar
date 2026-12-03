@@ -52,6 +52,7 @@ img{max-width:100%;display:block}
   overflow:hidden;
 }
 .poster.is-admin{background:var(--cream)}
+main{padding-bottom:96px}
 
 .topnav{
   position:sticky;
@@ -146,7 +147,7 @@ img{max-width:100%;display:block}
   color:#fff;
   background:
     linear-gradient(100deg,rgba(28,8,6,.88) 0%,rgba(42,12,8,.42) 52%,rgba(28,8,6,.2) 100%),
-    url(/food/wood.jpg) center 70%/cover;
+    url(/food/wood.webp) center 70%/cover;
 }
 .hero-copy{
   position:relative;z-index:5;
@@ -320,9 +321,11 @@ img{max-width:100%;display:block}
   border:1px solid var(--line);
   display:flex;flex-direction:column;align-items:center;
 }
+.food-card.is-add{cursor:pointer}
+.food-card.is-add:hover{border-color:var(--red)}
 .food-card.sold{opacity:.55}
-.food-photo{width:100%;margin-bottom:12px;border-radius:14px;overflow:hidden;background:#f6f1e8}
-.food-photo img{border-radius:14px}
+.food-photo{width:100%;aspect-ratio:3/4;margin-bottom:12px;border-radius:14px;overflow:hidden;background:#f6f1e8}
+.food-photo img{border-radius:14px;height:100%}
 .pill{font-size:11px;font-weight:700;background:var(--gold);color:#1b120e;border-radius:99px;padding:2px 8px;margin-bottom:6px}
 .food-card h3{margin:0 0 6px;font-size:16px;font-weight:800}
 .food-card p{margin:0 0 14px;color:var(--muted);font-size:12.5px;line-height:1.45;min-height:36px}
@@ -430,13 +433,18 @@ img{max-width:100%;display:block}
   .topnav{height:64px;padding:0 12px 0 16px}
   .desk-nav,.nav-actions{display:none}
   .burger{display:flex;margin-left:auto}
-  .hero{height:auto;min-height:0;grid-template-columns:1fr;align-items:start;gap:18px;padding:20px 16px 24px}
+  .hero{height:auto;min-height:0;grid-template-columns:1fr;align-items:start;gap:18px;padding:20px 16px 28px}
   .hero-copy{display:contents}
-  .hero-stage{order:1}
+  .hero-stage{order:1;display:block;width:100%;height:auto}
   .lead,.hero-perks,.hero-actions{order:2}
   .hero-perks{grid-template-columns:1fr}
-  .hero-stage{justify-content:center;height:auto;width:100%}
-  .hero-poster,.local-show{width:min(100%,520px);height:auto;max-height:none;max-width:100%;aspect-ratio:3/4}
+  .local-show{
+    width:min(100%, max(180px, calc((100svh - 480px) * 0.75)));
+    max-width:100%;
+    height:auto;
+    aspect-ratio:3/4;
+    margin-inline:auto;
+  }
   .show-slide img{object-fit:contain}
   .paper{padding:8px 16px 24px}
   .shelf,.menu-grid,.zones,.metrics,.admin-grid{grid-template-columns:1fr 1fr}
