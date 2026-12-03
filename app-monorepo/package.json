@@ -1,0 +1,1 @@
+{"name":"lua-e-mar","private":true,"workspaces":["apps/*","packages/*"],"scripts":{"web":"npm -w apps/web run dev","mobile":"npm -w apps/mobile run start"}}

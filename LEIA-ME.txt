@@ -1,0 +1,3 @@
+Lua e Mar — pacote completo
+site/index.html  -> versão final com o novo design (abrir com duplo clique no navegador).
+app-monorepo/    -> projeto React + React Native + Supabase (npm install; npm run web). Ainda com o design anterior.

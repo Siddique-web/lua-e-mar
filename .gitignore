@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+.expo/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
