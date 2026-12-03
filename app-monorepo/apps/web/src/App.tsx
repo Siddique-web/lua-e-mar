@@ -324,7 +324,7 @@ function Customer() {
     <>
       <section className="hero" id="inicio">
         <div className="hero-copy">
-          <p className="eyebrow enter">{'{ Onde o mar encontra a lua }'}</p>
+          <p className="eyebrow enter">Onde o mar encontra a lua</p>
           <h1 className="display"><span className="gold">Matcha</span><span>& Mar</span></h1>
           <p className="lead enter" style={delay(1)}>Matcha cremoso, donuts e bolos que dão água na boca, bebidas geladas e camarões grelhados — peça sem fila, receba sentado e aproveite cada momento.</p>
           <ul className="hero-perks">
