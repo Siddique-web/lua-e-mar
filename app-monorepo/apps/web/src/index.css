@@ -451,12 +451,12 @@ main{padding-bottom:96px}
   .hero-actions .btn-line{min-height:48px;background:rgba(42,13,10,.45)}
   .tear{margin-top:-28px}
   .local-show{
-    width:min(100%, 520px, calc((100svh - 348px) * 0.75));
-    max-width:100%;
+    width:100%;
+    max-width:520px;
     height:auto;
     aspect-ratio:3/4;
     margin-inline:auto;
-    margin-bottom:28px;
+    margin-bottom:8px;
   }
   .show-slide img{object-fit:contain}
   .cart{
