@@ -1,4 +1,5 @@
 import {useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties} from 'react';
+import {createPortal} from 'react-dom';
 import gsap from 'gsap';
 import {
   store, ZONES, mzn, cartTotal, upsell, pointsFor, spin, isNight, parseTable,
@@ -162,6 +163,27 @@ export default function App() {
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
   }, []);
+  useEffect(() => {
+    const go = (href: string) => {
+      if (!href.startsWith('#') || href.startsWith('#/')) return;
+      const el = document.getElementById(href.slice(1));
+      const scroller = document.querySelector('main');
+      if (!el || !scroller || window.innerWidth > 900) return;
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8;
+      scroller.scrollTo({top, behavior: 'smooth'});
+    };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element).closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (!href.startsWith('#') || href.startsWith('#/') || window.innerWidth > 900) return;
+      e.preventDefault();
+      history.pushState(null, '', href);
+      go(href);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
   const links = [
     ['#inicio', 'Início'],
     ['#cardapio', 'Cardápio'],
@@ -288,6 +310,10 @@ function Customer() {
   const [open, setOpen] = useState(false);
   const [slide, setSlide] = useState(0);
   const [msg, setMsg] = useState('');
+  const [dock, setDock] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    setDock(document.querySelector<HTMLElement>('.poster'));
+  }, []);
 
   const add = (item: MenuItem, note = '') => {
     if (!item.available) return;
@@ -453,7 +479,7 @@ function Customer() {
         </div>
       </footer>
 
-      <aside className={'cart' + (open ? ' open' : '')}>
+      {dock && createPortal(<aside className={'cart' + (open ? ' open' : '')}>
         <button className="cart-tab" onClick={() => setOpen(v => !v)}>
           <span>Carrinho ({count})</span>
           <b>{mzn(total)}</b>
@@ -497,7 +523,7 @@ function Customer() {
             )}
           </div>
         )}
-      </aside>
+      </aside>, dock)}
     </>
   );
 }

@@ -428,9 +428,18 @@ main{padding-bottom:96px}
 .avail .chip.on{background:#1b120e}
 
 @media(max-width:900px){
-  .frame{padding:0}
-  .poster{box-shadow:none}
-  .topnav{height:64px;padding:0 12px 0 16px}
+  html,body{height:100%;overflow:hidden}
+  .frame{
+    height:100svh;min-height:0;padding:0;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .poster{
+    flex:1;min-height:0;height:auto;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .poster.is-admin{display:block;overflow:auto}
+  main{flex:1;min-height:0;overflow:auto;padding-bottom:16px}
+  .topnav{height:64px;padding:0 12px 0 16px;position:relative}
   .desk-nav,.nav-actions{display:none}
   .burger{display:flex;margin-left:auto}
   .hero{height:auto;min-height:0;grid-template-columns:1fr;align-items:start;gap:18px;padding:20px 16px 28px}
@@ -439,13 +448,20 @@ main{padding-bottom:96px}
   .lead,.hero-perks,.hero-actions{order:2}
   .hero-perks{grid-template-columns:1fr}
   .local-show{
-    width:min(100%, max(180px, calc((100svh - 480px) * 0.75)));
+    width:min(100%, 520px, calc((100svh - 348px) * 0.75));
     max-width:100%;
     height:auto;
     aspect-ratio:3/4;
     margin-inline:auto;
+    margin-bottom:28px;
   }
   .show-slide img{object-fit:contain}
+  .cart{
+    position:relative;inset:auto;right:auto;bottom:auto;
+    flex:none;width:max-content;max-width:calc(100% - 24px);
+    margin:0 12px 12px auto;
+  }
+  .cart.open{width:calc(100% - 24px);margin-left:12px;margin-right:12px}
   .paper{padding:8px 16px 24px}
   .shelf,.menu-grid,.zones,.metrics,.admin-grid{grid-template-columns:1fr 1fr}
   .trio{grid-template-columns:1fr}
